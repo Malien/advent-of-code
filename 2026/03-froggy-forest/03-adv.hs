@@ -71,8 +71,8 @@ asGrid input = listArray ((1, 1), bounds) $ map (== '#') $ filter (/= '\n') inpu
 
 process input = length
   [ (p1, p2, p3, p4)
-  | (p1@(y1, x1), v1) <- assocs grid, v1
-  , (p2@(y2, x2), v2) <- assocs grid, v2
+  | p1@(y1, x1) <- points
+  , p2@(y2, x2) <- points
   , x1 < x2, y1 <= y2
   , let dx = x2 - x1
   , let dy = y2 - y1
@@ -83,4 +83,5 @@ process input = length
   , inRange (bounds grid) p4, grid ! p4
   ]
   where grid = asGrid input
+        points = [p | (p, v) <- assocs grid, v]
 
